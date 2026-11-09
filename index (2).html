@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7c8dc">
+<title>Oo Merii Pagaliii ♡ | For Sonaa</title>
+<style>
+:root{--pink:#f6bfd5;--rose:#c45d88;--deep:#74334f;--cream:#fff8fb;--ink:#63384d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff4f8,#f9d7e5 48%,#fcecf3);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.petal{position:absolute;top:-10vh;color:#e78db1;opacity:.55;animation:fall linear infinite;font-size:20px}@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+main{position:relative;z-index:1}.screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px;text-align:center}.hero-card{width:min(720px,100%);padding:clamp(30px,7vw,70px) 22px;border:1px solid #fff;background:#fff9fcdd;border-radius:32px;box-shadow:0 22px 70px #a94c7222;backdrop-filter:blur(10px)}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#b85d83}.hero-title{font-size:clamp(42px,9vw,82px);line-height:1.02;color:#a94470;margin:18px 0 12px}.hero-sub{font-size:clamp(16px,3vw,21px);line-height:1.6;color:#8e536d}.heart{color:#d65e91;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.22)}}
+button{border:0;border-radius:999px;background:linear-gradient(110deg,#d66f9b,#b74d7d);color:white;padding:14px 24px;font:600 14px Arial,sans-serif;cursor:pointer;box-shadow:0 9px 22px #b64d7d35;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.04)}.section{width:min(900px,calc(100% - 30px));margin:0 auto 28px;padding:clamp(24px,5vw,42px);background:#fffafcdd;border:1px solid #fff;border-radius:28px;box-shadow:0 14px 40px #9d49651a}.section h2{font-size:clamp(28px,5vw,42px);text-align:center;color:#a94470;margin:0 0 10px}.sub{text-align:center;color:#9a6a7e;font:13px Arial,sans-serif;margin:0 0 26px}.player{background:linear-gradient(135deg,#fbe0eb,#fff4f8);border-radius:22px;padding:24px;text-align:center}.vinyl{width:112px;height:112px;margin:0 auto 14px;border-radius:50%;background:repeating-radial-gradient(circle,#4c3040 0 3px,#241b24 4px 7px);display:grid;place-items:center;box-shadow:0 8px 20px #60334c44}.vinyl span{width:34px;height:34px;background:#efb4cb;border-radius:50%;display:grid;place-items:center;font-size:18px}.playing{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}audio{width:100%;margin-top:16px;accent-color:#bf5d88}.hint{font:12px Arial,sans-serif;color:#986a7d;line-height:1.6;margin-top:12px}
+
+/* Single Photo Style */
+.single-photo {
+  width: min(100%, 400px);
+  margin: 0 auto;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px #a94c7222;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+  /* Start hidden and fade in */
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.single-photo.reveal {
+  opacity: 1;
+  transform: scale(1);
+}
+.single-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.footer{text-align:center;padding:32px 12px 55px;color:#a05a78;font-size:14px}.tiny{font:11px Arial,sans-serif;color:#a7788d}
+@media(max-width:520px){.section{padding:23px 17px}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<main>
+<section class="screen" id="home">
+  <div class="hero-card">
+    <div class="eyebrow">A little song, a little friendship</div>
+    <div style="font-size:34px;margin:18px">🌸 <span class="heart">♡</span> 🌸</div>
+    <h1 class="hero-title">For Sonaa</h1>
+    <p class="hero-sub">A song for the friend who makes ordinary days unforgettable.</p>
+    <p style="font-size:clamp(24px,5vw,38px);color:#a94470;margin:26px 0 8px">Oo Merii Pagaliii</p>
+    <p class="tiny">Written with friendship, teasing, memories & lots of affection.</p>
+    <button id="startBtn" style="margin-top:28px">Open your surprise ♡</button>
+  </div>
+</section>
+
+<section class="section" id="song">
+  <h2>Our little soundtrack ♡</h2>
+  <p class="sub">Press play and let the song do the talking.</p>
+  <div class="player">
+    <div class="vinyl" id="vinyl"><span>♥</span></div>
+    <div style="font-size:22px;color:#963f68">Oo Merii Pagaliii</div>
+    <div class="tiny" style="margin-top:6px">A special dedication for Sonaa</div>
+    <audio id="audio" controls preload="metadata" src="meri pagali.mp3">
+      Your browser does not support audio playback.
+    </audio>
+    <div class="hint">Loaded: meri pagali.mp3 — press play when ready.</div>
+  </div>
+</section>
+
+<section class="section" id="memory-section">
+  <h2>Our memory 📸</h2>
+  <p class="sub">A moment worth keeping forever.</p>
+  <div class="single-photo" id="photoReveal">
+    <img src="p1.jpg" alt="A friendship memory with Sonaa">
+  </div>
+</section>
+<footer class="footer">Made with friendship, music & a little madness <span class="heart">♡</span><br><span class="tiny">For Sonaa · Oo Merii Pagaliii</span></footer>
+</main>
+<script>
+const petalRoot=document.getElementById('petals');
+for(let i=0;i<24;i++){const p=document.createElement('span');p.className='petal';p.textContent=['✿','❀','♡','✧'][i%4];p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*13)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(12+Math.random()*16)+'px';petalRoot.appendChild(p)}
+
+const audio=document.getElementById('audio'), vinyl=document.getElementById('vinyl');
+const startBtn = document.getElementById('startBtn');
+const photoReveal = document.getElementById('photoReveal');
+
+// Vinyl animation
+audio.addEventListener('play',()=>vinyl.classList.add('playing'));
+audio.addEventListener('pause',()=>vinyl.classList.remove('playing'));
+audio.addEventListener('ended',()=>{
+  vinyl.classList.remove('playing');
+  // When song ends, scroll to memory section and reveal photo
+  document.querySelector('#memory-section').scrollIntoView({behavior: 'smooth'});
+  photoReveal.classList.add('reveal');
+});
+
+// Start button logic
+startBtn.addEventListener('click', () => {
+  // Scroll to the song section
+  document.querySelector('#song').scrollIntoView({behavior: 'smooth'});
+  
+  // Attempt to play the song. Browsers require a user gesture, which the click provides.
+  audio.play().catch(err => {
+    console.log("Playback prevented, user must press play manually:", err);
+  });
+});
+</script>
+</body>
+</html>
